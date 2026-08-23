@@ -113,7 +113,7 @@ const Hero = () => {
       >
         <img
           src="/hero-truck.jpg"
-          alt="Industrial mining truck at fueling station"
+          alt="ASHCO Energy fuel tanker ready for delivery"
           className="w-full h-full object-cover"
         />
         {/* Gradient Overlay */}
