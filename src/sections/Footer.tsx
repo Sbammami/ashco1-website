@@ -44,7 +44,7 @@ const Footer = () => {
               </div>
             </div>
             <p className="font-body text-sm text-white/70 leading-relaxed mb-6">
-              Ashco Energy Ltd. delivers bulk diesel, petrol and kerosene to your
+              Ashco Energy Ltd. delivers bulk diesel and petrol to your
               doorstep across Nigeria — order by the litre, pay a flat delivery
               fee, and earn loyalty discounts every time you come back.
             </p>

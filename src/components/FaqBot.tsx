@@ -27,7 +27,7 @@ function buildFaq(): FaqEntry[] {
   return [
     {
       q: 'How much is diesel per litre?',
-      a: `Diesel (AGO) is currently ${formatNaira(dieselPrice)} per litre. Prices for petrol and kerosene are shown live on the Order page — they update the moment we change them, so you always see today's rate.`,
+      a: `Diesel (AGO) is currently ${formatNaira(dieselPrice)} per litre. The petrol price is shown live on the Order page — they update the moment we change them, so you always see today's rate.`,
     },
     {
       q: 'How does delivery work?',
@@ -37,7 +37,7 @@ function buildFaq(): FaqEntry[] {
     },
     {
       q: 'What is the minimum order?',
-      a: 'The minimum order is 200 litres for diesel, petrol and kerosene. There is no upper limit for industrial or bulk orders — just talk to us for very large volumes.',
+      a: 'The minimum order is 200 litres for diesel and petrol. There is no upper limit for industrial or bulk orders — just talk to us for very large volumes.',
     },
     {
       q: 'Do returning customers get a discount?',
@@ -51,7 +51,7 @@ function buildFaq(): FaqEntry[] {
     },
     {
       q: 'How do I actually place an order?',
-      a: 'Tap "Order Now", choose diesel, petrol or kerosene, set your litres, enter your delivery address and date, then confirm. Your order is sent straight to our team on WhatsApp so we can dispatch immediately.',
+      a: 'Tap "Order Now", choose diesel or petrol, set your litres, enter your delivery address and date, then confirm. Your order is sent straight to our team on WhatsApp so we can dispatch immediately.',
     },
     {
       q: 'How do I pay?',
