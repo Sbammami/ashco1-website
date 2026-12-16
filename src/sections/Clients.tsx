@@ -16,6 +16,13 @@ const Clients = () => {
     { name: 'QUBEESH Integrated', initials: 'QI' },
     { name: 'NDLEA', initials: 'ND' },
     { name: 'Shettima Imam', initials: 'SI' },
+    { name: 'Delizz Supermarket', initials: 'DS' },
+    { name: 'TAJ Bank', initials: 'TB' },
+    { name: 'Lake View Apartments', initials: 'LV' },
+    { name: 'GAIN (Global Alliance for Improved Nutrition)', initials: 'GA' },
+    { name: 'Stallion Tennace', initials: 'ST' },
+    { name: 'Zavati Court', initials: 'ZC' },
+    { name: 'Down Town', initials: 'DT' },
   ];
 
   const testimonials = [
