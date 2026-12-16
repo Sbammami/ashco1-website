@@ -173,11 +173,6 @@ const About = () => {
       id="about"
       className="relative py-24 lg:py-32 bg-white overflow-hidden"
     >
-      {/* Background Counter */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 font-display text-[30vh] font-bold text-ashco-green/[0.03] pointer-events-none select-none whitespace-nowrap">
-        25+
-      </div>
-
       <div className="w-full px-4 sm:px-6 lg:px-12 xl:px-20">
         <div className="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
           {/* Images Column */}
@@ -208,15 +203,6 @@ const About = () => {
               />
             </div>
 
-            {/* Experience Badge */}
-            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-30 bg-ashco-yellow rounded-xl p-6 shadow-xl">
-              <div className="font-display text-5xl font-bold text-ashco-black">25+</div>
-              <div className="font-body text-sm text-ashco-black/80 uppercase tracking-wide font-medium">
-                Years of
-                <br />
-                Excellence
-              </div>
-            </div>
           </div>
 
           {/* Content Column */}
