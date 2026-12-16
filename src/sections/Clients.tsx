@@ -12,17 +12,21 @@ const Clients = () => {
   const testimonialsRef = useRef<HTMLDivElement>(null);
 
   // To show a logo, put the image in public/clients/ and add `logo: '/clients/<file>'`.
-  const clients: { name: string; initials: string; logo?: string }[] = [
+  const clients: { name: string; initials: string; location?: string; logo?: string }[] = [
+    { name: 'Delizz Supermarket', location: 'Wuse 2', initials: 'DS', logo: '/clients/delizz.jpg' },
+    { name: 'Lakeview Apartments', location: 'Jabi', initials: 'LA' },
+    { name: 'Nana Plaza', location: 'Wuse 2', initials: 'NP' },
+    { name: 'Zavatii Court 2 Urban Shelter', location: 'Lifecamp', initials: 'ZC', logo: '/clients/zavati.jpg' },
+    { name: 'Downtown', location: 'Wuse 2', initials: 'DT' },
+    { name: 'Jethro Supermarket', location: 'Asokoro', initials: 'JS' },
+    { name: 'GAIN (Global Alliance for Improved Nutrition)', location: 'Jabi', initials: 'GA', logo: '/clients/gain.svg' },
+    { name: 'Daily Grind Café', location: 'Maitama', initials: 'DG' },
+    { name: 'Stallion Terrace Homes', location: 'Maitama', initials: 'ST' },
     { name: 'BlueSea Services Ltd', initials: 'BS' },
     { name: 'QUBEESH Integrated', initials: 'QI' },
     { name: 'NDLEA', initials: 'ND', logo: '/clients/ndlea.png' },
     { name: 'Shettima Imam', initials: 'SI' },
-    { name: 'Delizz Supermarket', initials: 'DS', logo: '/clients/delizz.jpg' },
     { name: 'TAJ Bank', initials: 'TB', logo: '/clients/taj-bank.png' },
-    { name: 'Lake View Apartments', initials: 'LV' },
-    { name: 'GAIN (Global Alliance for Improved Nutrition)', initials: 'GA', logo: '/clients/gain.svg' },
-    { name: 'Zavati Court', initials: 'ZC', logo: '/clients/zavati.jpg' },
-    { name: 'Down Town', initials: 'DT' },
   ];
 
   const testimonials = [
@@ -164,6 +168,11 @@ const Clients = () => {
               <span className="font-body text-sm font-medium text-ashco-black group-hover:text-white text-center transition-colors duration-300">
                 {client.name}
               </span>
+              {client.location && (
+                <span className="font-body text-xs text-gray-500 group-hover:text-white/70 text-center mt-1 transition-colors duration-300">
+                  {client.location}
+                </span>
+              )}
             </div>
           ))}
         </div>
