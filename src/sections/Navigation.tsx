@@ -22,6 +22,7 @@ const Navigation = () => {
     { name: 'Home', href: '#home' },
     { name: 'About', href: '#about' },
     { name: 'Services', href: '#services' },
+    { name: 'Structure', href: '#structure', wideOnly: true },
     { name: 'Projects', href: '#projects' },
     { name: 'Contact', href: '#contact' },
   ];
@@ -93,7 +94,7 @@ const Navigation = () => {
                   }}
                   className={`font-body text-sm font-medium tracking-wide uppercase transition-all duration-300 hover:opacity-80 relative group ${
                     isScrolled ? 'text-ashco-black' : 'text-white'
-                  }`}
+                  } ${link.wideOnly ? 'hidden xl:inline-block' : ''}`}
                 >
                   {link.name}
                   <span
