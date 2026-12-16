@@ -11,7 +11,8 @@ const Clients = () => {
   const logosRef = useRef<HTMLDivElement>(null);
   const testimonialsRef = useRef<HTMLDivElement>(null);
 
-  const clients = [
+  // To show a logo, put the image in public/clients/ and add `logo: '/clients/<file>'`.
+  const clients: { name: string; initials: string; logo?: string }[] = [
     { name: 'BlueSea Services Ltd', initials: 'BS' },
     { name: 'QUBEESH Integrated', initials: 'QI' },
     { name: 'NDLEA', initials: 'ND' },
@@ -145,11 +146,22 @@ const Clients = () => {
               key={index}
               className="group flex flex-col items-center justify-center p-6 rounded-xl bg-ashco-gray hover:bg-ashco-green transition-all duration-300 cursor-default"
             >
-              <div className="w-16 h-16 rounded-full bg-ashco-green group-hover:bg-ashco-yellow flex items-center justify-center mb-3 transition-colors duration-300">
-                <span className="font-display text-2xl font-bold text-white group-hover:text-ashco-black transition-colors duration-300">
-                  {client.initials}
-                </span>
-              </div>
+              {client.logo ? (
+                <div className="w-full h-16 flex items-center justify-center mb-3">
+                  <img
+                    src={client.logo}
+                    alt={`${client.name} logo`}
+                    className="max-h-16 max-w-[80%] object-contain"
+                    loading="lazy"
+                  />
+                </div>
+              ) : (
+                <div className="w-16 h-16 rounded-full bg-ashco-green group-hover:bg-ashco-yellow flex items-center justify-center mb-3 transition-colors duration-300">
+                  <span className="font-display text-2xl font-bold text-white group-hover:text-ashco-black transition-colors duration-300">
+                    {client.initials}
+                  </span>
+                </div>
+              )}
               <span className="font-body text-sm font-medium text-ashco-black group-hover:text-white text-center transition-colors duration-300">
                 {client.name}
               </span>
