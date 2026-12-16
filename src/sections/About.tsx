@@ -159,7 +159,7 @@ const About = () => {
     },
     {
       title: 'Operational Track Record',
-      text: 'Within its first year of operations, Ashco achieved deliveries exceeding 220,000 litres across major national transport routes. This reflects strong execution capabilities and a dependable logistics framework.',
+      text: 'Ashco has recorded cumulative sales exceeding 346,000 litres of petroleum products, demonstrating strong market presence, growing customer confidence and an expanding distribution network across key national routes. This achievement reflects the company’s operational capabilities, effective supply chain management and commitment to reliable, efficient service delivery.',
     },
     {
       title: 'Strategic Sourcing & Partnerships',

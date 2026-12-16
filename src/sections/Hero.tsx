@@ -184,7 +184,7 @@ const Hero = () => {
             <div className="flex flex-wrap gap-8 sm:gap-12 mt-16 pt-8 border-t border-white/20">
               <div>
                 <div className="font-display text-4xl sm:text-5xl font-bold text-ashco-yellow">
-                  220,000+
+                  346,000+
                 </div>
                 <div className="font-body text-sm text-white/80 uppercase tracking-wide font-medium">
                   Litres Delivered
