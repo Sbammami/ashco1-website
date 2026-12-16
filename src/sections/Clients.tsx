@@ -14,15 +14,15 @@ const Clients = () => {
   // To show a logo, put the image in public/clients/ and add `logo: '/clients/<file>'`.
   const clients: { name: string; initials: string; location?: string; logo?: string }[] = [
     { name: 'Delizz Supermarket', location: 'Wuse 2', initials: 'DS', logo: '/clients/delizz.jpg' },
-    { name: 'Lakeview Apartments', location: 'Jabi', initials: 'LA' },
+    { name: 'Lakeview Apartments', location: 'Jabi', initials: 'LA', logo: '/clients/urban-shelter.png' },
     { name: 'Nana Plaza', location: 'Wuse 2', initials: 'NP' },
     { name: 'Zavatii Court 2 Urban Shelter', location: 'Lifecamp', initials: 'ZC', logo: '/clients/zavati.jpg' },
-    { name: 'Downtown', location: 'Wuse 2', initials: 'DT' },
+    { name: 'Downtown', location: 'Wuse 2', initials: 'DT', logo: '/clients/downtown.jpg' },
     { name: 'Jethro Supermarket', location: 'Asokoro', initials: 'JS' },
     { name: 'GAIN (Global Alliance for Improved Nutrition)', location: 'Jabi', initials: 'GA', logo: '/clients/gain.svg' },
     { name: 'Daily Grind Café', location: 'Maitama', initials: 'DG' },
     { name: 'Stallion Terrace Homes', location: 'Maitama', initials: 'ST' },
-    { name: 'BlueSea Services Ltd', initials: 'BS' },
+    { name: 'BlueSea Services Ltd', initials: 'BS', logo: '/clients/blue-sea.png' },
     { name: 'QUBEESH Integrated', initials: 'QI' },
     { name: 'NDLEA', initials: 'ND', logo: '/clients/ndlea.png' },
     { name: 'Shettima Imam', initials: 'SI' },
