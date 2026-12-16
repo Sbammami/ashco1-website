@@ -163,7 +163,7 @@ const About = () => {
     },
     {
       title: 'Strategic Sourcing & Partnerships',
-      text: 'Ashco maintains sourcing relationships with reputable international oil companies and national operators. Strategic partnerships with logistics providers and key energy stakeholders strengthen reliability and supply continuity.',
+      text: 'Ashco’s competitive advantage lies in its strong industry relationships, strategic sourcing capabilities and dependable supply network, enabling the company to deliver efficient, reliable and flexible energy supply solutions while maintaining a strong focus on service excellence and long-term business partnerships.',
     },
   ];
 
