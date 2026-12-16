@@ -195,7 +195,7 @@ const VisionMission = () => {
               </h3>
               <p className="font-body text-base text-gray-600 leading-relaxed">
                 To become Nigeria&apos;s most trusted and efficient downstream energy
-                company, delivering premium-quality diesel with reliability,
+                company, delivering premium-quality petroleum products with reliability,
                 transparency, and exceptional customer service.
               </p>
             </div>
@@ -241,7 +241,7 @@ const VisionMission = () => {
                 OUR MISSION
               </h3>
               <p className="font-body text-base text-gray-600 leading-relaxed">
-                To provide fast, safe, and consistent diesel supply supported by
+                To provide fast, safe, and consistent petroleum product supply supported by
                 dependable logistics and a customer-first approach, while
                 building sustainable value across the downstream energy sector.
               </p>
