@@ -15,13 +15,13 @@ const Clients = () => {
   const clients: { name: string; initials: string; logo?: string }[] = [
     { name: 'BlueSea Services Ltd', initials: 'BS' },
     { name: 'QUBEESH Integrated', initials: 'QI' },
-    { name: 'NDLEA', initials: 'ND' },
+    { name: 'NDLEA', initials: 'ND', logo: '/clients/ndlea.png' },
     { name: 'Shettima Imam', initials: 'SI' },
-    { name: 'Delizz Supermarket', initials: 'DS' },
-    { name: 'TAJ Bank', initials: 'TB' },
+    { name: 'Delizz Supermarket', initials: 'DS', logo: '/clients/delizz.jpg' },
+    { name: 'TAJ Bank', initials: 'TB', logo: '/clients/taj-bank.png' },
     { name: 'Lake View Apartments', initials: 'LV' },
-    { name: 'GAIN (Global Alliance for Improved Nutrition)', initials: 'GA' },
-    { name: 'Zavati Court', initials: 'ZC' },
+    { name: 'GAIN (Global Alliance for Improved Nutrition)', initials: 'GA', logo: '/clients/gain.svg' },
+    { name: 'Zavati Court', initials: 'ZC', logo: '/clients/zavati.jpg' },
     { name: 'Down Town', initials: 'DT' },
   ];
 
