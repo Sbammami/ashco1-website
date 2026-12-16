@@ -21,7 +21,6 @@ const Clients = () => {
     { name: 'TAJ Bank', initials: 'TB' },
     { name: 'Lake View Apartments', initials: 'LV' },
     { name: 'GAIN (Global Alliance for Improved Nutrition)', initials: 'GA' },
-    { name: 'Stallion Tennace', initials: 'ST' },
     { name: 'Zavati Court', initials: 'ZC' },
     { name: 'Down Town', initials: 'DT' },
   ];
