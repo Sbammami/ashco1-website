@@ -229,9 +229,7 @@ const About = () => {
               <p className="font-body text-base text-gray-600 leading-relaxed">
                 Ashco Energy Ltd is an indigenous downstream energy company
                 engaged in the supply of petroleum products across Nigeria and
-                select neighbouring markets. The company operates as a licensed
-                wholesale fuel supplier in compliance with regulatory standards
-                overseen by the Standard Organisation of Nigeria (SON).
+                select neighbouring markets.
               </p>
               <p className="font-body text-base text-gray-600 leading-relaxed">
                 Ashco Energy is strategically positioned for scalable growth
