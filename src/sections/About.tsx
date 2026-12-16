@@ -159,11 +159,11 @@ const About = () => {
     },
     {
       title: 'Operational Track Record',
-      text: 'Within its first year of operations, Ashco achieved deliveries exceeding 220,000 litres across major national transport routes. This reflects strong execution capabilities and a dependable logistics framework.',
+      text: 'Ashco has recorded cumulative sales exceeding 346,000 litres of petroleum products, demonstrating strong market presence, growing customer confidence and an expanding distribution network across key national routes. This achievement reflects the company’s operational capabilities, effective supply chain management and commitment to reliable, efficient product delivery.',
     },
     {
       title: 'Strategic Sourcing & Partnerships',
-      text: 'Ashco maintains sourcing relationships with reputable international oil companies and national operators. Strategic partnerships with logistics providers and key energy stakeholders strengthen reliability and supply continuity.',
+      text: 'Ashco’s competitive advantage lies in its strong industry relationships, strategic sourcing capabilities and dependable supply network, enabling the company to deliver efficient, reliable and flexible energy supply solutions while maintaining a strong focus on service excellence and long-term business partnerships.',
     },
   ];
 
@@ -229,9 +229,7 @@ const About = () => {
               <p className="font-body text-base text-gray-600 leading-relaxed">
                 Ashco Energy Ltd is an indigenous downstream energy company
                 engaged in the supply of petroleum products across Nigeria and
-                select neighbouring markets. The company operates as a licensed
-                wholesale fuel supplier in compliance with regulatory standards
-                overseen by the Standard Organisation of Nigeria (SON).
+                select neighbouring markets.
               </p>
               <p className="font-body text-base text-gray-600 leading-relaxed">
                 Ashco Energy is strategically positioned for scalable growth
