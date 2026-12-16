@@ -17,12 +17,15 @@ import {
   MessageCircle,
   Home,
 } from 'lucide-react';
-import { PRODUCTS, quote, type ProductId } from '@/lib/pricing';
+import { getProduct, quote, type ProductId } from '@/lib/pricing';
+import { usePricing } from '@/lib/livePricing';
+import { useAuth } from '@/lib/auth';
 import { formatNaira, formatLitres, formatNumber } from '@/lib/format';
 import {
   findCustomer,
   isReturning,
   saveOrder,
+  saveOrderOnline,
   generateOrderId,
   normalisePhone,
   type Order as OrderRecord,
@@ -60,13 +63,20 @@ const Order = () => {
   // Step 4
   const [placedOrder, setPlacedOrder] = useState<OrderRecord | null>(null);
 
-  const product = PRODUCTS.find((p) => p.id === productId)!;
-  const returning = phone ? isReturning(phone) : false;
+  const [placing, setPlacing] = useState(false);
+  const [savedOnline, setSavedOnline] = useState<boolean | null>(null);
+
+  const pricing = usePricing();
+  const { userId, profile } = useAuth();
+  const product = getProduct(productId, pricing);
+  const returning =
+    (profile?.order_count ?? 0) > 0 || (phone ? isReturning(phone) : false);
 
   const q = useMemo(
-    () => quote(productId, litres, returning),
-    [productId, litres, returning]
+    () => quote(productId, litres, returning, pricing),
+    [productId, litres, returning, pricing]
   );
+
 
   function checkReturning() {
     const c = findCustomer(phone);
@@ -88,7 +98,9 @@ const Order = () => {
     city.trim().length > 1 &&
     deliveryDate.length > 0;
 
-  function placeOrder() {
+  async function placeOrder() {
+    if (placing) return;
+    setPlacing(true);
     const order: OrderRecord = {
       id: generateOrderId(),
       phone: normalisePhone(phone),
@@ -105,6 +117,9 @@ const Order = () => {
       createdAt: new Date().toISOString(),
     };
     saveOrder(order);
+    const stored = await saveOrderOnline(order, userId);
+    setSavedOnline(stored);
+    setPlacing(false);
     setPlacedOrder(order);
     setStep(4);
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -167,7 +182,7 @@ const Order = () => {
 
               {/* Products */}
               <div className="grid sm:grid-cols-2 gap-3 mb-8">
-                {PRODUCTS.map((p) => {
+                {pricing.products.map((p) => {
                   const a = ACCENT[p.accent];
                   const Icon = a.icon;
                   const selected = p.id === productId;
@@ -450,9 +465,10 @@ const Order = () => {
               </button>
               <button
                 onClick={placeOrder}
-                className="flex-1 inline-flex items-center justify-center gap-2 bg-ashco-yellow text-ashco-black font-display font-bold text-lg px-6 py-3 rounded-xl hover:bg-ashco-yellow-dark transition-colors shadow-lg"
+                disabled={placing}
+                className="flex-1 disabled:opacity-60 inline-flex items-center justify-center gap-2 bg-ashco-yellow text-ashco-black font-display font-bold text-lg px-6 py-3 rounded-xl hover:bg-ashco-yellow-dark transition-colors shadow-lg"
               >
-                <Check className="w-5 h-5" /> Place order
+                <Check className="w-5 h-5" /> {placing ? 'Placing order…' : 'Place order'}
               </button>
             </div>
           </div>
@@ -498,7 +514,9 @@ const Order = () => {
               <MessageCircle className="w-5 h-5" /> Send order on WhatsApp
             </a>
             <p className="text-xs text-white/50 mb-6">
-              Tap to send your order straight to our team so we can confirm and dispatch.
+              {savedOnline
+                ? 'Our team has your order. Tap to chat with us on WhatsApp if you want to confirm faster.'
+                : 'Please tap to send your order to our team on WhatsApp so we can confirm and dispatch.'}
             </p>
 
             <div className="flex gap-3">

@@ -105,3 +105,48 @@ export function saveOrder(order: Order) {
 export function getOrders(): Order[] {
   return readJSON<Order[]>(ORDERS_KEY, []);
 }
+
+// ============================================================================
+//  Online order record (Supabase `orders` table) — so Ashco sees every order
+//  on the Admin page and customers see it under My Account, even if they never
+//  tap "Send on WhatsApp".
+// ============================================================================
+import { supabase, supabaseReady } from './supabase';
+
+/** Saves the order to the database. Resolves true if it was stored. */
+export async function saveOrderOnline(order: Order, userId: string | null): Promise<boolean> {
+  if (!supabaseReady) return false;
+
+  // The columns the Admin and Account pages already read.
+  const core: Record<string, unknown> = {
+    ref: order.id,
+    name: order.name,
+    phone: order.phone,
+    product_name: order.productName,
+    litres: order.litres,
+    total: order.total,
+    city: order.city,
+    delivery_date: order.deliveryDate,
+    status: 'pending',
+  };
+  if (userId) core.user_id = userId;
+
+  // Extra detail, kept if the table has these columns.
+  const full: Record<string, unknown> = {
+    ...core,
+    product_id: order.productId,
+    address: order.address,
+    company: order.company ?? null,
+    notes: order.notes ?? null,
+  };
+
+  try {
+    const first = await supabase.from('orders').insert(full);
+    if (!first.error) return true;
+    // An unknown column (PGRST204) or similar: retry with the core columns only.
+    const second = await supabase.from('orders').insert(core);
+    return !second.error;
+  } catch {
+    return false;
+  }
+}
