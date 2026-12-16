@@ -3,7 +3,6 @@ import { Link } from 'react-router-dom';
 import {
   Fuel,
   Droplets,
-  Flame,
   ArrowRight,
   ArrowLeft,
   Check,
@@ -36,7 +35,6 @@ const PRESETS = [200, 500, 1000, 2000, 5000, 10000];
 const ACCENT: Record<string, { ring: string; bg: string; text: string; icon: typeof Fuel }> = {
   green: { ring: 'ring-ashco-green', bg: 'bg-ashco-green', text: 'text-ashco-green', icon: Fuel },
   yellow: { ring: 'ring-ashco-yellow', bg: 'bg-ashco-yellow', text: 'text-ashco-yellow-dark', icon: Droplets },
-  sky: { ring: 'ring-sky-500', bg: 'bg-sky-500', text: 'text-sky-600', icon: Flame },
 };
 
 type Step = 1 | 2 | 3 | 4;
@@ -168,7 +166,7 @@ const Order = () => {
               <p className="text-white/70 mb-6">Pick a product, then set how many litres.</p>
 
               {/* Products */}
-              <div className="grid sm:grid-cols-3 gap-3 mb-8">
+              <div className="grid sm:grid-cols-2 gap-3 mb-8">
                 {PRODUCTS.map((p) => {
                   const a = ACCENT[p.accent];
                   const Icon = a.icon;

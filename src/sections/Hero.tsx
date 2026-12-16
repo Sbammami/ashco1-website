@@ -155,7 +155,7 @@ const Hero = () => {
 
             {/* Subheading */}
             <p className="font-body text-lg sm:text-xl text-white/90 max-w-xl mb-10 leading-relaxed font-light">
-              Order diesel, petrol and kerosene by the litre and we deliver
+              Order diesel and petrol by the litre and we deliver
               straight to your site — fast, flat-rate, and with loyalty
               discounts for returning customers.
             </p>
@@ -184,26 +184,26 @@ const Hero = () => {
             <div className="flex flex-wrap gap-8 sm:gap-12 mt-16 pt-8 border-t border-white/20">
               <div>
                 <div className="font-display text-4xl sm:text-5xl font-bold text-ashco-yellow">
-                  25+
+                  220,000+
                 </div>
                 <div className="font-body text-sm text-white/80 uppercase tracking-wide font-medium">
-                  Years Experience
+                  Litres Delivered
                 </div>
               </div>
               <div>
                 <div className="font-display text-4xl sm:text-5xl font-bold text-ashco-yellow">
-                  50K+
+                  200+
                 </div>
                 <div className="font-body text-sm text-white/80 uppercase tracking-wide font-medium">
-                  Litres Daily
+                  Successful Deliveries
                 </div>
               </div>
               <div>
                 <div className="font-display text-4xl sm:text-5xl font-bold text-ashco-yellow">
-                  36
+                  100+
                 </div>
                 <div className="font-body text-sm text-white/80 uppercase tracking-wide font-medium">
-                  States Covered
+                  Happy Clients
                 </div>
               </div>
             </div>

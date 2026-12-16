@@ -5,7 +5,7 @@
 //  All amounts are in Nigerian Naira (₦). Update the numbers, save, redeploy.
 // ============================================================================
 
-export type ProductId = 'diesel' | 'petrol' | 'kerosene';
+export type ProductId = 'diesel' | 'petrol';
 
 export interface Product {
   id: ProductId;
@@ -15,7 +15,7 @@ export interface Product {
   minLitres: number;   // Smallest order allowed
   maxLitres: number;   // Largest order in one go
   step: number;        // Slider increment
-  accent: 'green' | 'yellow' | 'sky';
+  accent: 'green' | 'yellow';
   blurb: string;
 }
 
@@ -42,17 +42,6 @@ export const PRODUCTS: Product[] = [
     step: 100,
     accent: 'yellow',
     blurb: 'Premium Motor Spirit for fleets, stations and standby power.',
-  },
-  {
-    id: 'kerosene',
-    name: 'Kerosene (DPK)',
-    short: 'DPK',
-    pricePerLitre: 1300,   // <-- EDIT: current kerosene price per litre
-    minLitres: 200,
-    maxLitres: 20000,
-    step: 100,
-    accent: 'sky',
-    blurb: 'Dual Purpose Kerosene for heating, aviation support & retail.',
   },
 ];
 

@@ -152,6 +152,21 @@ const About = () => {
     },
   ];
 
+  const highlights = [
+    {
+      title: 'Core Operations',
+      text: 'Ashco focuses on the reliable supply of petroleum products to commercial and industrial clients including transporters and fleet operators in the manufacturing, mining, agricultural, and road construction sectors. A nationwide logistics framework supports consistent and timely delivery.',
+    },
+    {
+      title: 'Operational Track Record',
+      text: 'Within its first year of operations, Ashco achieved deliveries exceeding 220,000 litres across major national transport routes. This reflects strong execution capabilities and a dependable logistics framework.',
+    },
+    {
+      title: 'Strategic Sourcing & Partnerships',
+      text: 'Ashco maintains sourcing relationships with reputable international oil companies and national operators. Strategic partnerships with logistics providers and key energy stakeholders strengthen reliability and supply continuity.',
+    },
+  ];
+
   return (
     <section
       ref={sectionRef}
@@ -226,17 +241,17 @@ const About = () => {
             {/* Description */}
             <div ref={textRef} className="space-y-4 mb-8">
               <p className="font-body text-base text-gray-600 leading-relaxed">
-                Ashco Energy Ltd. is a reliable and highly dependable organization
-                that supplies diesel, petrol, kerosene and allied products
-                to clients across all provinces of Nigeria including neighboring
-                countries.
+                Ashco Energy Ltd is an indigenous downstream energy company
+                engaged in the supply of petroleum products across Nigeria and
+                select neighbouring markets. The company operates as a licensed
+                wholesale fuel supplier in compliance with regulatory standards
+                overseen by the Standard Organisation of Nigeria (SON).
               </p>
               <p className="font-body text-base text-gray-600 leading-relaxed">
-                We are a fully established organization with CAC accredited
-                certification and a Department of Energy wholesale fuel license
-                issued by the Standard Organization of Nigeria (SON). From order
-                to delivery, we handle everything ourselves so you get fuel that's
-                clean, correctly measured and on time.
+                Ashco Energy is strategically positioned for scalable growth
+                through expanded logistics capacity, strategic supply
+                partnerships, and technology-driven operations across Nigeria's
+                downstream energy value chain.
               </p>
             </div>
 
@@ -258,6 +273,20 @@ const About = () => {
               ))}
             </div>
           </div>
+        </div>
+
+        {/* Company Highlights */}
+        <div className="grid md:grid-cols-3 gap-8 mt-20 lg:mt-28">
+          {highlights.map((item) => (
+            <div key={item.title}>
+              <h3 className="font-display text-2xl font-semibold text-ashco-green mb-3">
+                {item.title}
+              </h3>
+              <p className="font-body text-base text-gray-600 leading-relaxed">
+                {item.text}
+              </p>
+            </div>
+          ))}
         </div>
       </div>
     </section>
