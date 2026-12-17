@@ -25,7 +25,7 @@ export const PRODUCTS: Product[] = [
     id: 'diesel',
     name: 'Diesel (AGO)',
     short: 'AGO',
-    pricePerLitre: 1250,   // <-- EDIT: current diesel price per litre
+    pricePerLitre: 1870,   // <-- EDIT: current diesel price per litre
     minLitres: 200,
     maxLitres: 33000,
     step: 100,
@@ -36,7 +36,7 @@ export const PRODUCTS: Product[] = [
     id: 'petrol',
     name: 'Petrol (PMS)',
     short: 'PMS',
-    pricePerLitre: 950,    // <-- EDIT: current petrol price per litre
+    pricePerLitre: 1250,   // <-- EDIT: current petrol price per litre
     minLitres: 200,
     maxLitres: 33000,
     step: 100,
