@@ -194,10 +194,9 @@ const VisionMission = () => {
                 OUR VISION
               </h3>
               <p className="font-body text-base text-gray-600 leading-relaxed">
-                To be recognized as a leading African brand in petroleum trading
-                in Nigeria. We aim to expand our national footprint with proven
-                networks, outlets, and distributors of our products, setting the
-                standard for excellence in the energy sector.
+                To become Nigeria&apos;s most trusted and efficient downstream energy
+                company, delivering premium-quality petroleum products with reliability,
+                transparency, and exceptional customer service.
               </p>
             </div>
 
@@ -242,10 +241,9 @@ const VisionMission = () => {
                 OUR MISSION
               </h3>
               <p className="font-body text-base text-gray-600 leading-relaxed">
-                To deliver superior service with our promise of putting the
-                customer first. Innovation, communication, and effective
-                administration remain at the core of our success, ensuring we
-                remain committed, sustainable, profitable, and focused.
+                To provide fast, safe, and consistent petroleum product supply supported by
+                dependable logistics and a customer-first approach, while
+                building sustainable value across the downstream energy sector.
               </p>
             </div>
           </div>
