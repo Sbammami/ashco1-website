@@ -9,6 +9,7 @@ import { DEFAULT_PRICING, PRODUCTS, type PricingConfig } from '@/lib/pricing';
 
 interface ProductRow {
   id: string;
+  name: string | null;
   price_per_litre: number | null;
   min_litres: number | null;
   max_litres: number | null;
@@ -30,13 +31,25 @@ function nonNegative(value: number | null | undefined, fallback: number): number
   return Number.isFinite(n) && n >= 0 ? n : fallback;
 }
 
+// Products in the database have generated ids, so match them by name.
+const NAME_PATTERNS: Record<string, RegExp> = {
+  diesel: /diesel|\bago\b/i,
+  petrol: /petrol|\bpms\b|premium motor spirit/i,
+};
+
+function matches(row: ProductRow, productId: string): boolean {
+  if (row.id === productId) return true;
+  const pattern = NAME_PATTERNS[productId];
+  return !!pattern && !!row.name && pattern.test(row.name);
+}
+
 let cached: Promise<PricingConfig> | null = null;
 
 async function fetchPricing(): Promise<PricingConfig> {
   if (!supabaseReady) return DEFAULT_PRICING;
   try {
     const [p, s] = await Promise.all([
-      supabase.from('products').select('id, price_per_litre, min_litres, max_litres'),
+      supabase.from('products').select('id, name, price_per_litre, min_litres, max_litres'),
       supabase
         .from('settings')
         .select('flat_delivery_fee, returning_discount_rate')
@@ -48,7 +61,7 @@ async function fetchPricing(): Promise<PricingConfig> {
     const settings = s.error ? null : (s.data as SettingsRow | null);
 
     const products = PRODUCTS.map((product) => {
-      const row = rows.find((r) => r.id === product.id);
+      const row = rows.find((r) => matches(r, product.id));
       if (!row) return product;
       return {
         ...product,

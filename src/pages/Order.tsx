@@ -117,7 +117,11 @@ const Order = () => {
       createdAt: new Date().toISOString(),
     };
     saveOrder(order);
-    const stored = await saveOrderOnline(order, userId);
+    const stored = await saveOrderOnline(
+      order,
+      { unitPrice: q.unitPrice, deliveryFee: q.deliveryFee, discount: q.totalSavings },
+      userId
+    );
     setSavedOnline(stored);
     setPlacing(false);
     setPlacedOrder(order);

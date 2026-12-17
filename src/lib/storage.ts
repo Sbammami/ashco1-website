@@ -113,37 +113,55 @@ export function getOrders(): Order[] {
 // ============================================================================
 import { supabase, supabaseReady } from './supabase';
 
+export interface OrderPricing {
+  unitPrice: number;
+  deliveryFee: number;
+  discount: number;
+}
+
 /** Saves the order to the database. Resolves true if it was stored. */
-export async function saveOrderOnline(order: Order, userId: string | null): Promise<boolean> {
+export async function saveOrderOnline(
+  order: Order,
+  pricing: OrderPricing,
+  userId: string | null
+): Promise<boolean> {
   if (!supabaseReady) return false;
 
-  // The columns the Admin and Account pages already read.
+  const extra = [
+    order.company ? `Company: ${order.company}` : '',
+    order.deliveryDate ? `Preferred date: ${order.deliveryDate}` : '',
+    order.notes ?? '',
+  ].filter(Boolean);
+
+  // Columns of the orders table.
   const core: Record<string, unknown> = {
     ref: order.id,
     name: order.name,
     phone: order.phone,
     product_name: order.productName,
     litres: order.litres,
+    price_per_litre: pricing.unitPrice,
+    delivery_fee: pricing.deliveryFee,
+    discount: pricing.discount,
     total: order.total,
     city: order.city,
-    delivery_date: order.deliveryDate,
+    address: order.address,
+    notes: extra.length ? extra.join('\n') : null,
     status: 'pending',
   };
   if (userId) core.user_id = userId;
 
-  // Extra detail, kept if the table has these columns.
+  // Separate date and company columns, used when the table has them.
   const full: Record<string, unknown> = {
     ...core,
-    product_id: order.productId,
-    address: order.address,
+    delivery_date: order.deliveryDate || null,
     company: order.company ?? null,
-    notes: order.notes ?? null,
   };
 
   try {
     const first = await supabase.from('orders').insert(full);
     if (!first.error) return true;
-    // An unknown column (PGRST204) or similar: retry with the core columns only.
+    // Unknown column (PGRST204): retry with the base columns only.
     const second = await supabase.from('orders').insert(core);
     return !second.error;
   } catch {
