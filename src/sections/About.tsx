@@ -176,11 +176,11 @@ const About = () => {
       <div className="w-full px-4 sm:px-6 lg:px-12 xl:px-20">
         <div className="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
           {/* Images Column */}
-          <div className="relative h-[500px] lg:h-[600px] order-2 lg:order-1">
+          <div className="relative w-full aspect-[12/11] order-2 lg:order-1">
             {/* Image 1 */}
             <div
               ref={image1Ref}
-              className="absolute top-0 right-0 w-[70%] h-[60%] rounded-2xl overflow-hidden shadow-2xl z-10"
+              className="absolute top-0 right-0 w-[78%] aspect-[3/2] rounded-2xl overflow-hidden shadow-2xl z-10"
               style={{ willChange: 'transform, opacity' }}
             >
               <img
@@ -193,7 +193,7 @@ const About = () => {
             {/* Image 2 */}
             <div
               ref={image2Ref}
-              className="absolute bottom-0 left-0 w-[65%] h-[55%] rounded-2xl overflow-hidden shadow-2xl z-20"
+              className="absolute bottom-0 left-0 w-[72%] aspect-[27/20] rounded-2xl overflow-hidden shadow-2xl z-20"
               style={{ willChange: 'transform, opacity' }}
             >
               <img
