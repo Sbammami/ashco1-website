@@ -105,3 +105,66 @@ export function saveOrder(order: Order) {
 export function getOrders(): Order[] {
   return readJSON<Order[]>(ORDERS_KEY, []);
 }
+
+// ============================================================================
+//  Online order record (Supabase `orders` table) — so Ashco sees every order
+//  on the Admin page and customers see it under My Account, even if they never
+//  tap "Send on WhatsApp".
+// ============================================================================
+import { supabase, supabaseReady } from './supabase';
+
+export interface OrderPricing {
+  unitPrice: number;
+  deliveryFee: number;
+  discount: number;
+}
+
+/** Saves the order to the database. Resolves true if it was stored. */
+export async function saveOrderOnline(
+  order: Order,
+  pricing: OrderPricing,
+  userId: string | null
+): Promise<boolean> {
+  if (!supabaseReady) return false;
+
+  const extra = [
+    order.company ? `Company: ${order.company}` : '',
+    order.deliveryDate ? `Preferred date: ${order.deliveryDate}` : '',
+    order.notes ?? '',
+  ].filter(Boolean);
+
+  // Columns of the orders table.
+  const core: Record<string, unknown> = {
+    ref: order.id,
+    name: order.name,
+    phone: order.phone,
+    product_name: order.productName,
+    litres: order.litres,
+    price_per_litre: pricing.unitPrice,
+    delivery_fee: pricing.deliveryFee,
+    discount: pricing.discount,
+    total: order.total,
+    city: order.city,
+    address: order.address,
+    notes: extra.length ? extra.join('\n') : null,
+    status: 'pending',
+  };
+  if (userId) core.user_id = userId;
+
+  // Separate date and company columns, used when the table has them.
+  const full: Record<string, unknown> = {
+    ...core,
+    delivery_date: order.deliveryDate || null,
+    company: order.company ?? null,
+  };
+
+  try {
+    const first = await supabase.from('orders').insert(full);
+    if (!first.error) return true;
+    // Unknown column (PGRST204): retry with the base columns only.
+    const second = await supabase.from('orders').insert(core);
+    return !second.error;
+  } catch {
+    return false;
+  }
+}

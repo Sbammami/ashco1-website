@@ -31,32 +31,15 @@ const Clients = () => {
     { name: 'TAJ Bank', initials: 'TB', logo: '/clients/taj-bank.png' },
   ];
 
-  const testimonials = [
-    {
-      quote:
-        'Ashco Energy has been our trusted fuel supplier for over 3 years. Their reliability and quality of service is unmatched in the industry.',
-      author: 'John Smith',
-      position: 'Operations Manager',
-      company: 'BlueSea Services Ltd',
-      rating: 5,
-    },
-    {
-      quote:
-        'The team at Ashco goes above and beyond to ensure timely delivery. Their 24/7 service has been crucial for our construction projects.',
-      author: 'Sarah Johnson',
-      position: 'Project Director',
-      company: 'NDLEA',
-      rating: 5,
-    },
-    {
-      quote:
-        'Professional, efficient, and always delivering on their promises. Ashco is our go-to partner for all fuel needs.',
-      author: 'Michael Adeyemi',
-      position: 'Facility Manager',
-      company: 'Nana Plaza',
-      rating: 5,
-    },
-  ];
+  // Real client quotes only, added with the client's permission.
+  // The "What our clients say" block stays hidden while this list is empty.
+  const testimonials: {
+    quote: string;
+    author: string;
+    position: string;
+    company: string;
+    rating: number;
+  }[] = [];
 
   useEffect(() => {
     const ctx = gsap.context(() => {
@@ -95,23 +78,25 @@ const Clients = () => {
         }
       );
 
-      // Testimonials animation
-      gsap.fromTo(
-        testimonialsRef.current?.children || [],
-        { opacity: 0, y: 40 },
-        {
-          opacity: 1,
-          y: 0,
-          duration: 0.8,
-          stagger: 0.2,
-          ease: 'power3.out',
-          scrollTrigger: {
-            trigger: testimonialsRef.current,
-            start: 'top 80%',
-            toggleActions: 'play none none reverse',
-          },
-        }
-      );
+      // Testimonials animation (only when there are testimonials to show)
+      if (testimonialsRef.current) {
+        gsap.fromTo(
+          testimonialsRef.current?.children || [],
+          { opacity: 0, y: 40 },
+          {
+            opacity: 1,
+            y: 0,
+            duration: 0.8,
+            stagger: 0.2,
+            ease: 'power3.out',
+            scrollTrigger: {
+              trigger: testimonialsRef.current,
+              start: 'top 80%',
+              toggleActions: 'play none none reverse',
+            },
+          }
+        );
+      }
     }, sectionRef);
 
     return () => ctx.revert();
@@ -180,6 +165,7 @@ const Clients = () => {
         </div>
 
         {/* Testimonials */}
+        {testimonials.length > 0 && (
         <div className="mb-12">
           <h3 className="font-display text-2xl font-bold text-ashco-black text-center mb-10">
             WHAT OUR <span className="text-ashco-green">CLIENTS SAY</span>
@@ -233,6 +219,7 @@ const Clients = () => {
             ))}
           </div>
         </div>
+        )}
       </div>
     </section>
   );

@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
   MessageCircle,
@@ -7,7 +7,8 @@ import {
   Fuel,
   Sparkles,
 } from 'lucide-react';
-import { PRODUCTS, FLAT_DELIVERY_FEE, RETURNING_DISCOUNT_RATE } from '@/lib/pricing';
+import type { PricingConfig } from '@/lib/pricing';
+import { usePricing } from '@/lib/livePricing';
 import { formatNaira } from '@/lib/format';
 import { COMPANY } from '@/lib/company';
 
@@ -22,28 +23,29 @@ interface FaqEntry {
   a: string;
 }
 
-function buildFaq(): FaqEntry[] {
-  const dieselPrice = PRODUCTS.find((p) => p.id === 'diesel')?.pricePerLitre ?? 0;
+function buildFaq(pricing: PricingConfig): FaqEntry[] {
+  const diesel = pricing.products.find((p) => p.id === 'diesel');
+  const petrol = pricing.products.find((p) => p.id === 'petrol');
+  const dieselPrice = diesel?.pricePerLitre ?? 0;
+  const minLitres = Math.min(...pricing.products.map((p) => p.minLitres));
   return [
     {
       q: 'How much is diesel per litre?',
-      a: `Diesel (AGO) is currently ${formatNaira(dieselPrice)} per litre. The petrol price is shown live on the Order page — they update the moment we change them, so you always see today's rate.`,
+      a: `Diesel (AGO) is currently ${formatNaira(dieselPrice)} per litre${
+        petrol ? ` and petrol (PMS) is ${formatNaira(petrol.pricePerLitre)} per litre` : ''
+      }. Prices on the Order page update the moment we change them, so you always see today's rate.`,
     },
     {
       q: 'How does delivery work?',
-      a: `You place an order with your litres and delivery address, and we bring it straight to your doorstep. There's a flat delivery fee of ${formatNaira(
-        FLAT_DELIVERY_FEE
-      )} no matter the order size, so there are no surprises at checkout.`,
+      a: `You place an order with your litres and delivery address, and we bring it straight to your doorstep. There's a flat delivery fee of ${formatNaira(pricing.deliveryFee)} no matter the order size, so there are no surprises at checkout.`,
     },
     {
       q: 'What is the minimum order?',
-      a: 'The minimum order is 200 litres for diesel and petrol. There is no upper limit for industrial or bulk orders — just talk to us for very large volumes.',
+      a: `The minimum order is ${minLitres.toLocaleString('en-NG')} litres for diesel and petrol. There is no upper limit for industrial or bulk orders — just talk to us for very large volumes.`,
     },
     {
       q: 'Do returning customers get a discount?',
-      a: `Yes! Once you've placed one order with us, your phone number is recognised automatically and you get ${Math.round(
-        RETURNING_DISCOUNT_RATE * 100
-      )}% off your fuel cost on every order after that — no code needed.`,
+      a: `Yes! Once you've placed one order with us, your phone number is recognised automatically and you get ${Math.round(pricing.returningRate * 100)}% off your fuel cost on every order after that — no code needed.`,
     },
     {
       q: 'Which areas do you deliver to?',
@@ -77,7 +79,8 @@ const FaqBot = () => {
   const [input, setInput] = useState('');
   const [typing, setTyping] = useState(false);
   const scrollRef = useRef<HTMLDivElement>(null);
-  const faq = useRef(buildFaq()).current;
+  const pricing = usePricing();
+  const faq = useMemo(() => buildFaq(pricing), [pricing]);
 
   useEffect(() => {
     scrollRef.current?.scrollTo({ top: scrollRef.current.scrollHeight, behavior: 'smooth' });

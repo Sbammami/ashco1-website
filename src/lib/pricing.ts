@@ -25,7 +25,7 @@ export const PRODUCTS: Product[] = [
     id: 'diesel',
     name: 'Diesel (AGO)',
     short: 'AGO',
-    pricePerLitre: 1250,   // <-- EDIT: current diesel price per litre
+    pricePerLitre: 1870,   // <-- EDIT: current diesel price per litre
     minLitres: 200,
     maxLitres: 33000,
     step: 100,
@@ -36,7 +36,7 @@ export const PRODUCTS: Product[] = [
     id: 'petrol',
     name: 'Petrol (PMS)',
     short: 'PMS',
-    pricePerLitre: 950,    // <-- EDIT: current petrol price per litre
+    pricePerLitre: 1250,   // <-- EDIT: current petrol price per litre
     minLitres: 200,
     maxLitres: 33000,
     step: 100,
@@ -81,8 +81,22 @@ export interface Quote {
   totalSavings: number;
 }
 
-export function getProduct(id: ProductId): Product {
-  return PRODUCTS.find((p) => p.id === id) ?? PRODUCTS[0];
+// Live settings: the prices, delivery fee and loyalty discount set on the
+// Admin page. When the database can't be reached, the defaults above are used.
+export interface PricingConfig {
+  products: Product[];
+  deliveryFee: number;
+  returningRate: number;
+}
+
+export const DEFAULT_PRICING: PricingConfig = {
+  products: PRODUCTS,
+  deliveryFee: FLAT_DELIVERY_FEE,
+  returningRate: RETURNING_DISCOUNT_RATE,
+};
+
+export function getProduct(id: ProductId, config: PricingConfig = DEFAULT_PRICING): Product {
+  return config.products.find((p) => p.id === id) ?? config.products[0];
 }
 
 export function bestVolumeTier(litres: number): VolumeTier | null {
@@ -93,9 +107,10 @@ export function bestVolumeTier(litres: number): VolumeTier | null {
 export function quote(
   productId: ProductId,
   litres: number,
-  isReturning: boolean
+  isReturning: boolean,
+  config: PricingConfig = DEFAULT_PRICING
 ): Quote {
-  const product = getProduct(productId);
+  const product = getProduct(productId, config);
   const unitPrice = product.pricePerLitre;
   const fuelSubtotal = unitPrice * litres;
 
@@ -104,10 +119,10 @@ export function quote(
 
   const afterVolume = fuelSubtotal - volumeDiscount;
   const returningDiscount = isReturning
-    ? Math.round(afterVolume * RETURNING_DISCOUNT_RATE)
+    ? Math.round(afterVolume * config.returningRate)
     : 0;
 
-  const deliveryFee = FLAT_DELIVERY_FEE;
+  const deliveryFee = config.deliveryFee;
   const total = fuelSubtotal - volumeDiscount - returningDiscount + deliveryFee;
 
   return {
