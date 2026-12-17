@@ -51,9 +51,13 @@ const Footer = () => {
               </div>
             </div>
             <p className="font-body text-sm text-white/70 leading-relaxed mb-6">
-              Ashco Energy Ltd. delivers bulk diesel and petrol to your
-              doorstep across Nigeria — order by the litre, pay a flat delivery
-              fee, and earn loyalty discounts every time you come back.
+              Ready to Power your Operation?{' '}
+              <a
+                href="#contact"
+                className="text-white hover:text-ashco-yellow underline-offset-4 hover:underline transition-colors duration-300"
+              >
+                Contact Ashco today.
+              </a>
             </p>
             {/* Social Links */}
             <div className="flex gap-3">
