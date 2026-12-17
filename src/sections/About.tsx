@@ -184,8 +184,8 @@ const About = () => {
               style={{ willChange: 'transform, opacity' }}
             >
               <img
-                src="/about-1.jpg"
-                alt="ASHCO site engineer overseeing a fuel delivery"
+                src="/about-truck.jpg"
+                alt="White ASHCO fuel tanker with the slogan We keep you going"
                 className="w-full h-full object-cover"
               />
             </div>
