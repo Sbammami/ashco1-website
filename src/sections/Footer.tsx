@@ -161,7 +161,7 @@ const Footer = () => {
         <div className="w-full px-4 sm:px-6 lg:px-12 xl:px-20 py-6">
           <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
             <p className="font-body text-sm text-white/50 text-center sm:text-left">
-              © {new Date().getFullYear()} Ashco Energy Ltd. All rights reserved.
+              © {new Date().getFullYear()} Ashco Energy Ltd. · RC 1836710 · All rights reserved.
             </p>
             <div className="flex items-center gap-6">
               <a
