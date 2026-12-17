@@ -25,9 +25,7 @@ const Clients = () => {
     { name: 'Abuja Car', location: 'Kado', initials: 'AC', logo: '/clients/abuja-car.jpg' },
     { name: 'Urban Shelter', location: 'Abuja', initials: 'US', logo: '/clients/urban-shelter.png' },
     { name: 'BlueSea Services Ltd', initials: 'BS', logo: '/clients/blue-sea.png' },
-    { name: 'QUBEESH Integrated', initials: 'QI' },
     { name: 'NDLEA', initials: 'ND', logo: '/clients/ndlea.png' },
-    { name: 'Shettima Imam', initials: 'SI' },
     { name: 'TAJ Bank', initials: 'TB', logo: '/clients/taj-bank.png' },
   ];
 
