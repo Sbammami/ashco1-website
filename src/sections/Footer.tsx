@@ -51,7 +51,7 @@ const Footer = () => {
               </div>
             </div>
             <p className="font-body text-sm text-white/70 leading-relaxed mb-6">
-              Ready to power your operations?{' '}
+              Ready to Power your Operation?{' '}
               <a
                 href="#contact"
                 className="text-white hover:text-ashco-yellow underline-offset-4 hover:underline transition-colors duration-300"
