@@ -69,15 +69,17 @@ const Hero = () => {
         },
       });
 
-      // Content fade on scroll
+      // Content fade on scroll: hold the text (and the stats row) fully
+      // visible until the stats reach about the middle of the screen,
+      // then fade gently as the hero leaves the viewport.
       gsap.to(contentRef.current, {
         opacity: 0,
-        filter: 'blur(10px)',
-        ease: 'none',
+        filter: 'blur(6px)',
+        ease: 'power1.in',
         scrollTrigger: {
           trigger: sectionRef.current,
-          start: 'top top',
-          end: '50% top',
+          start: '40% top',
+          end: 'bottom top',
           scrub: true,
         },
       });
