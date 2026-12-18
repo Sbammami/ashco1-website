@@ -145,10 +145,10 @@ const Footer = () => {
               <div>
                 <p className="font-body text-sm text-white/50 mb-1">Email</p>
                 <a
-                  href="mailto:ashcoenergyltd@gmail.com"
+                  href="mailto:info@ashcoenergy.com"
                   className="font-body text-sm text-white/70 hover:text-ashco-yellow transition-colors duration-300"
                 >
-                  ashcoenergyltd@gmail.com
+                  info@ashcoenergy.com
                 </a>
               </div>
             </div>
