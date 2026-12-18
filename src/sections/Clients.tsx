@@ -14,7 +14,6 @@ const Clients = () => {
   // To show a logo, put the image in public/clients/ and add `logo: '/clients/<file>'`.
   const clients: { name: string; initials: string; location?: string; logo?: string }[] = [
     { name: 'Delizz Supermarket', location: 'Wuse 2', initials: 'DS', logo: '/clients/delizz.jpg' },
-    { name: 'Lakeview Apartments', location: 'Jabi', initials: 'LA', logo: '/clients/urban-shelter.png' },
     { name: 'Nana Plaza', location: 'Wuse 2', initials: 'NP' },
     { name: 'Zavatii Court 2 Urban Shelter', location: 'Lifecamp', initials: 'ZC', logo: '/clients/zavati.jpg' },
     { name: 'Downtown', location: 'Wuse 2', initials: 'DT', logo: '/clients/downtown.jpg' },
