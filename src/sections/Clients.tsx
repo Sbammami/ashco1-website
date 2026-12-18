@@ -18,7 +18,6 @@ const Clients = () => {
     { name: 'Nana Plaza', location: 'Wuse 2', initials: 'NP' },
     { name: 'Zavatii Court 2 Urban Shelter', location: 'Lifecamp', initials: 'ZC', logo: '/clients/zavati.jpg' },
     { name: 'Downtown', location: 'Wuse 2', initials: 'DT', logo: '/clients/downtown.jpg' },
-    { name: 'Jethro Supermarket', location: 'Asokoro', initials: 'JS' },
     { name: 'GAIN (Global Alliance for Improved Nutrition)', location: 'Jabi', initials: 'GA', logo: '/clients/gain.svg' },
     { name: 'Daily Grind Café', location: 'Maitama', initials: 'DG', logo: '/clients/daily-grind.jpg' },
     { name: 'Stallion Terrace Homes', location: 'Maitama', initials: 'ST', logo: '/clients/stallion.jpg' },
