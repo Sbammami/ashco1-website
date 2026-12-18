@@ -6,7 +6,7 @@ export const COMPANY = {
   phoneTel: '09055000086',
   // WhatsApp number in international format, digits only (no +, no spaces).
   whatsapp: '2349055000086', // <-- EDIT if your WhatsApp line differs
-  email: 'ashcoenergyltd@gmail.com',
+  email: 'info@ashcoenergy.com',
   addressLines: [
     '02 Otunba Kayode Oke Close,',
     'Off Udo Udoma Street,',

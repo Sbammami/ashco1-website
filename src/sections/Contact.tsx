@@ -43,8 +43,8 @@ const Contact = () => {
     {
       icon: Mail,
       title: 'Email',
-      content: 'ashcoenergyltd@gmail.com',
-      href: 'mailto:ashcoenergyltd@gmail.com',
+      content: 'info@ashcoenergy.com',
+      href: 'mailto:info@ashcoenergy.com',
     },
     {
       icon: Clock,
