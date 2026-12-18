@@ -18,8 +18,6 @@ const Services = () => {
       description:
         'Reliable bulk diesel supply for industrial and commercial sectors. We ensure timely delivery with competitive pricing and quality assurance.',
       features: ['24/7 Supply', 'Quality Assured', 'Competitive Rates'],
-      image: '/service-diesel-coupling.jpg',
-      imageAlt: 'Ashco technician in green gloves connecting a fuel hose coupling to a tanker outlet',
     },
     {
       icon: Warehouse,
@@ -140,8 +138,8 @@ const Services = () => {
               {/* Background Image */}
               <div className="absolute inset-0">
                 <img
-                  src={service.image ?? '/service-bg.jpg'}
-                  alt={service.imageAlt ?? ''}
+                  src="/service-bg.jpg"
+                  alt=""
                   className={`w-full h-full object-cover transition-opacity duration-500 ${
                     activeIndex === index ? 'opacity-100' : 'opacity-20'
                   }`}

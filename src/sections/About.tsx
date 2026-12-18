@@ -198,7 +198,7 @@ const About = () => {
             >
               <img
                 src="/about-2.jpg"
-                alt="ASHCO tanker discharging fuel at a customer site"
+                alt="Ashco technician in green gloves connecting a fuel hose coupling to a tanker outlet"
                 className="w-full h-full object-cover"
               />
             </div>
